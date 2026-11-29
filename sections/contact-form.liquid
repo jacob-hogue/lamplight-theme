@@ -1,0 +1,35 @@
+<div class="contact">
+  {%- form 'contact', id: 'contact-form', class: 'form form-col' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="ok" role="status">{{ 'contact.success' | t }}</p>
+    {%- else -%}
+      {%- if form.errors -%}<p class="err" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <label>{{ 'contact.name' | t }}<input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+      <label>{{ 'contact.email' | t }}<input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+      {%- if section.settings.show_commission_fields -%}
+        <label>{{ 'contact.subject' | t }}<input type="text" name="contact[subject]" placeholder="{{ 'contact.subject_hint' | t }}"></label>
+        <label>{{ 'contact.size' | t }}
+          <select name="contact[size]">
+            <option>{{ 'contact.size_small' | t }}</option>
+            <option>{{ 'contact.size_medium' | t }}</option>
+            <option>{{ 'contact.size_large' | t }}</option>
+            <option>{{ 'contact.size_unsure' | t }}</option>
+          </select>
+        </label>
+      {%- endif -%}
+      <label>{{ 'contact.message' | t }}<textarea name="contact[body]" rows="6">{{ form.body }}</textarea></label>
+      <button type="submit" class="btn">{{ section.settings.button_label | escape }}</button>
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "checkbox", "id": "show_commission_fields", "label": "Ask for commission details", "default": true },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send request" }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

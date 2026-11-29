@@ -1,0 +1,37 @@
+<section class="head"><h1>{{ 'cart.title' | t }}</h1></section>
+<div class="cart">
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <ul class="lines">
+        {%- for item in cart.items -%}
+          <li class="line">
+            {%- if item.image -%}<span class="win thumb">{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.product.title }}</span>{%- endif -%}
+            <div class="what">
+              <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {%- unless item.product.has_only_default_variant -%}<span>{{ item.variant.title | escape }}</span>{%- endunless -%}
+              <a class="remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+            </div>
+            <label class="qty">
+              <span class="sr-only">{{ 'cart.quantity' | t }}</span>
+              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0">
+            </label>
+            <span class="amt">{{ item.final_line_price | money }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="total"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></div>
+      <p class="note">{{ 'cart.taxes' | t }}</p>
+      <div class="cart-actions">
+        <button class="btn-o" type="submit" name="update">{{ 'cart.update' | t }}</button>
+        <button class="btn" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </div>
+    </form>
+  {%- else -%}
+    <p class="empty">{{ 'cart.empty' | t }}</p>
+    <div class="cta"><a class="btn-o" href="{{ routes.all_products_collection_url }}">{{ 'cart.browse' | t }}</a></div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

@@ -1,0 +1,14 @@
+{%- liquid
+  assign from = nil
+  for v in product.variants
+    if v.title != settings.original_option and v.option1 != settings.original_option
+      if from == nil or v.price < from
+        assign from = v.price
+      endif
+    endif
+  endfor
+-%}
+{%- if from != nil -%}
+  {%- assign from_money = from | money_without_trailing_zeros -%}
+  {{- 'prints.from' | t: price: from_money -}}
+{%- endif -%}

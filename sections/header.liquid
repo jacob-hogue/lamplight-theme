@@ -1,0 +1,32 @@
+<header class="nav">
+  <div class="side l">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">{{ 'general.menu' | t }}</button>
+    {%- for link in section.settings.menu_left.links -%}
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </div>
+  <a class="brand" href="{{ routes.root_url }}">{{ shop.name | escape }}</a>
+  <div class="side r">
+    {%- for link in section.settings.menu_right.links -%}
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+    <a class="keep" href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+  </div>
+</header>
+<nav id="drawer" class="drawer" aria-label="{{ 'general.menu' | t }}">
+  <button class="close" type="button">{{ 'general.close' | t }}</button>
+  <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+  {%- for link in section.settings.menu_left.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+  {%- for link in section.settings.menu_right.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu_left", "label": "Left menu", "default": "main-menu" },
+    { "type": "link_list", "id": "menu_right", "label": "Right menu" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_ground": "#1B2A21",
+      "color_text": "#F4EEDF",
+      "color_accent": "#B9CDA4",
+      "color_sold": "#F0907A",
+      "color_bevel": "#FBFAF5",
+      "original_option": "Original",
+      "show_banner": false,
+      "banner_text": "New paintings are hung on the first of each month",
+      "sections": {
+        "header": { "type": "header", "settings": { "menu_left": "main-menu", "menu_right": "secondary" } },
+        "footer": { "type": "footer", "settings": { "left_text": "Watercolors, prints and commissions", "subline": "Original watercolors", "menu": "footer" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{%- liquid
+  assign original = nil
+  for v in product.variants
+    if v.title == settings.original_option or v.option1 == settings.original_option
+      assign original = v
+      break
+    endif
+  endfor
+  assign size = product.metafields.custom.size.value
+-%}
+{%- if size != blank %}{{ size | escape }}, {% endif -%}
+{%- if original -%}
+  {%- if original.available -%}
+    {{- original.price | money_without_trailing_zeros -}}
+  {%- else -%}
+    <span class="sold"><i></i>{{ 'product.sold' | t }}</span>
+  {%- endif -%}
+{%- elsif product.available -%}
+  {{- product.price | money_without_trailing_zeros -}}
+{%- else -%}
+  <span class="sold"><i></i>{{ 'product.sold' | t }}</span>
+{%- endif -%}

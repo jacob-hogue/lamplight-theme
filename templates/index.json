@@ -1,0 +1,134 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-triptych",
+      "settings": {
+        "heading": "Hung on one line.",
+        "text": "Original watercolors, matted and hung at eye level. Each one is a single, signed original.",
+        "product_left": "sienna-weather",
+        "product_center": "night-pool",
+        "product_right": "blue-hour-study"
+      }
+    },
+    "gallery": {
+      "type": "lamp-gallery",
+      "settings": {
+        "heading": "Every original arrives matted, ready to frame.",
+        "text": "Titles are pencilled on the mat, just as they will be on yours. Pick a theme to walk through the alcoves.",
+        "limit": 3
+      },
+      "blocks": {
+        "lamp-horizons": {
+          "type": "lamp",
+          "settings": {
+            "collection": "horizons",
+            "label": ""
+          }
+        },
+        "lamp-nocturnes": {
+          "type": "lamp",
+          "settings": {
+            "collection": "nocturnes",
+            "label": ""
+          }
+        },
+        "lamp-blooms": {
+          "type": "lamp",
+          "settings": {
+            "collection": "blooms",
+            "label": ""
+          }
+        },
+        "lamp-studies": {
+          "type": "lamp",
+          "settings": {
+            "collection": "studies",
+            "label": ""
+          }
+        },
+        "lamp-small-works": {
+          "type": "lamp",
+          "settings": {
+            "collection": "small-works",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "lamp-horizons",
+        "lamp-nocturnes",
+        "lamp-blooms",
+        "lamp-studies",
+        "lamp-small-works"
+      ]
+    },
+    "prints": {
+      "type": "print-stacks",
+      "settings": {
+        "heading": "Prints of favorite paintings",
+        "text": "Archival prints on cotton rag paper, signed by the artist. A smaller way to bring a painting home.",
+        "products": [
+          "after-dark-green",
+          "three-pigments",
+          "dusk-layers"
+        ],
+        "button_label": "See all prints",
+        "button_link": "shopify://collections/prints"
+      }
+    },
+    "commissions": {
+      "type": "commission-alcove",
+      "settings": {
+        "heading": "Commission a painting",
+        "text": "A place, a view or a moment worth keeping. A small number of commissions are taken each season.",
+        "lamp_label": "Commissions",
+        "status": "Booking next season",
+        "button_label": "Request a commission",
+        "button_link": "shopify://pages/commissions"
+      },
+      "blocks": {
+        "sizes": {
+          "type": "fact",
+          "settings": {
+            "value": "9 × 12 to 16 × 20 in",
+            "label": "Sizes"
+          }
+        },
+        "price": {
+          "type": "fact",
+          "settings": {
+            "value": "From $350",
+            "label": "Price"
+          }
+        },
+        "time": {
+          "type": "fact",
+          "settings": {
+            "value": "About 4 weeks",
+            "label": "From sketch to finished painting"
+          }
+        }
+      },
+      "block_order": [
+        "sizes",
+        "price",
+        "time"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Hear when new paintings hang",
+        "text": "One short email when new work goes up. Never more than once a month.",
+        "button_label": "Join the list"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "gallery",
+    "prints",
+    "commissions",
+    "newsletter"
+  ]
+}

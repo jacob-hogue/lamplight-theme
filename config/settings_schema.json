@@ -1,0 +1,45 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lamplight",
+    "theme_version": "0.1.0",
+    "theme_author": "Lamplight",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_ground", "label": "Wall", "default": "#1B2A21" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#F4EEDF" },
+      { "type": "color", "id": "color_accent", "label": "Accent (buttons, links, chosen lamp)", "default": "#B9CDA4" },
+      { "type": "color", "id": "color_sold", "label": "Sold dot", "default": "#F0907A" },
+      { "type": "color", "id": "color_bevel", "label": "Mat and lamp shade", "default": "#FBFAF5" }
+    ]
+  },
+  {
+    "name": "Paintings",
+    "settings": [
+      {
+        "type": "text",
+        "id": "original_option",
+        "label": "Name of the original variant",
+        "default": "Original",
+        "info": "Give each painting a variant with this name for the one-of-a-kind original, and other variants for prints. When the original sells out, the painting shows as sold."
+      }
+    ]
+  },
+  {
+    "name": "Announcement",
+    "settings": [
+      { "type": "checkbox", "id": "show_banner", "label": "Show a banner above the header", "default": false },
+      { "type": "text", "id": "banner_text", "label": "Banner text", "default": "New paintings are hung on the first of each month" }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram link" }
+    ]
+  }
+]

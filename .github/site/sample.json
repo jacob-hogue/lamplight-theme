@@ -1,0 +1,432 @@
+{
+  "shop": {
+    "name": "Your Studio"
+  },
+  "collections": [
+    {
+      "handle": "horizons",
+      "title": "Horizons",
+      "description": "Long views, low land and the line where the sky starts."
+    },
+    {
+      "handle": "nocturnes",
+      "title": "Nocturnes",
+      "description": "Paintings made after dark, or about it."
+    },
+    {
+      "handle": "blooms",
+      "title": "Blooms",
+      "description": "Flowers, mostly loose, sometimes from life."
+    },
+    {
+      "handle": "studies",
+      "title": "Studies",
+      "description": "Quick paintings made to learn something."
+    },
+    {
+      "handle": "small-works",
+      "title": "Small works",
+      "description": "Paintings under 10 inches, easy to hang anywhere."
+    },
+    {
+      "handle": "prints",
+      "title": "Prints",
+      "description": "Archival prints on cotton rag paper, signed by the artist."
+    }
+  ],
+  "products": [
+    {
+      "handle": "night-pool",
+      "title": "Night Pool",
+      "image": "night-pool.jpg",
+      "size": "12 × 16 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "<p>Painted in one sitting as the light went, with the darkest blue laid in last.</p>",
+      "collections": [
+        "nocturnes",
+        "studies",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000000,
+          "title": "Original",
+          "price": 42000,
+          "available": true
+        },
+        {
+          "id": 40000000001,
+          "title": "Print, 11 × 14 in",
+          "price": 4500,
+          "available": true
+        },
+        {
+          "id": 40000000002,
+          "title": "Print, 8 × 10 in",
+          "price": 3000,
+          "available": true
+        }
+      ],
+      "id": 8000000000
+    },
+    {
+      "handle": "low-tide-green",
+      "title": "Low Tide, Green",
+      "image": "low-tide-green.jpg",
+      "size": "11 × 14 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "horizons",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000003,
+          "title": "Original",
+          "price": 32000,
+          "available": false
+        },
+        {
+          "id": 40000000004,
+          "title": "Print, 11 × 14 in",
+          "price": 4500,
+          "available": true
+        },
+        {
+          "id": 40000000005,
+          "title": "Print, 8 × 10 in",
+          "price": 3000,
+          "available": true
+        }
+      ],
+      "id": 8000000001
+    },
+    {
+      "handle": "long-horizon",
+      "title": "Long Horizon",
+      "image": "long-horizon.jpg",
+      "size": "16 × 12 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "<p>One long wash, laid down in a single pass and left alone.</p>",
+      "collections": [
+        "horizons",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000006,
+          "title": "Original",
+          "price": 45000,
+          "available": true
+        },
+        {
+          "id": 40000000007,
+          "title": "Print, 14 × 11 in",
+          "price": 4500,
+          "available": true
+        }
+      ],
+      "id": 8000000002
+    },
+    {
+      "handle": "sienna-weather",
+      "title": "Sienna Weather",
+      "image": "sienna-weather.jpg",
+      "size": "12 × 16 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "studies"
+      ],
+      "variants": [
+        {
+          "id": 40000000008,
+          "title": "Original",
+          "price": 38000,
+          "available": true
+        }
+      ],
+      "id": 8000000003
+    },
+    {
+      "handle": "red-bloom",
+      "title": "Red Bloom",
+      "image": "red-bloom.jpg",
+      "size": "9 × 12 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "blooms",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000009,
+          "title": "Original",
+          "price": 24000,
+          "available": false
+        },
+        {
+          "id": 40000000010,
+          "title": "Print, 8 × 10 in",
+          "price": 3000,
+          "available": true
+        }
+      ],
+      "id": 8000000004
+    },
+    {
+      "handle": "ochre-field",
+      "title": "Ochre Field",
+      "image": "ochre-field.jpg",
+      "size": "12 × 12 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "horizons",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000011,
+          "title": "Original",
+          "price": 29000,
+          "available": true
+        },
+        {
+          "id": 40000000012,
+          "title": "Print, 10 × 10 in",
+          "price": 3500,
+          "available": true
+        }
+      ],
+      "id": 8000000005
+    },
+    {
+      "handle": "blue-hour-study",
+      "title": "Blue Hour Study",
+      "image": "blue-hour-study.jpg",
+      "size": "12 × 16 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "nocturnes",
+        "studies"
+      ],
+      "variants": [
+        {
+          "id": 40000000013,
+          "title": "Original",
+          "price": 36000,
+          "available": true
+        }
+      ],
+      "id": 8000000006
+    },
+    {
+      "handle": "dusk-layers",
+      "title": "Dusk Layers",
+      "image": "dusk-layers.jpg",
+      "size": "16 × 12 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "horizons",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000014,
+          "title": "Original",
+          "price": 48000,
+          "available": true
+        },
+        {
+          "id": 40000000015,
+          "title": "Print, 14 × 11 in",
+          "price": 4500,
+          "available": true
+        },
+        {
+          "id": 40000000016,
+          "title": "Print, 10 × 8 in",
+          "price": 3000,
+          "available": true
+        }
+      ],
+      "id": 8000000007
+    },
+    {
+      "handle": "spring-bank",
+      "title": "Spring Bank",
+      "image": "spring-bank.jpg",
+      "size": "12 × 16 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "horizons"
+      ],
+      "variants": [
+        {
+          "id": 40000000017,
+          "title": "Original",
+          "price": 35000,
+          "available": false
+        }
+      ],
+      "id": 8000000008
+    },
+    {
+      "handle": "warm-front",
+      "title": "Warm Front",
+      "image": "warm-front.jpg",
+      "size": "9 × 12 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "studies",
+        "small-works"
+      ],
+      "variants": [
+        {
+          "id": 40000000018,
+          "title": "Original",
+          "price": 21000,
+          "available": true
+        }
+      ],
+      "id": 8000000009
+    },
+    {
+      "handle": "three-pigments",
+      "title": "Three Pigments",
+      "image": "three-pigments.jpg",
+      "size": "12 × 12 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "",
+      "collections": [
+        "blooms",
+        "small-works",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000019,
+          "title": "Original",
+          "price": 26000,
+          "available": true
+        },
+        {
+          "id": 40000000020,
+          "title": "Print, 10 × 10 in",
+          "price": 3500,
+          "available": true
+        }
+      ],
+      "id": 8000000010
+    },
+    {
+      "handle": "after-dark-green",
+      "title": "After Dark, Green",
+      "image": "after-dark-green.jpg",
+      "size": "12 × 16 in",
+      "medium": "Watercolor on cotton paper",
+      "year": 2026,
+      "description": "<p>Painted wet into wet, then left overnight so the greens could settle into the paper.</p>",
+      "collections": [
+        "nocturnes",
+        "prints"
+      ],
+      "variants": [
+        {
+          "id": 40000000021,
+          "title": "Original",
+          "price": 52000,
+          "available": true
+        },
+        {
+          "id": 40000000022,
+          "title": "Print, 11 × 14 in",
+          "price": 4500,
+          "available": true
+        },
+        {
+          "id": 40000000023,
+          "title": "Print, 8 × 10 in",
+          "price": 3000,
+          "available": true
+        }
+      ],
+      "id": 8000000011
+    }
+  ],
+  "menus": {
+    "main-menu": [
+      {
+        "title": "Originals",
+        "url": "/collections/all"
+      },
+      {
+        "title": "Prints",
+        "url": "/collections/prints"
+      },
+      {
+        "title": "Commissions",
+        "url": "/pages/commissions"
+      }
+    ],
+    "secondary": [
+      {
+        "title": "About",
+        "url": "/pages/about"
+      }
+    ],
+    "footer": [
+      {
+        "title": "Contact",
+        "url": "/pages/contact"
+      },
+      {
+        "title": "Search",
+        "url": "/search"
+      }
+    ]
+  },
+  "header_settings": {
+    "menu_left": "main-menu",
+    "menu_right": "secondary"
+  },
+  "pages": [
+    {
+      "handle": "about",
+      "title": "About",
+      "template": "page",
+      "content": "<p>Watercolors of water, weather and low light, painted on cotton paper and sold matted, ready to frame.</p><p>Most paintings start outdoors as small studies and are finished in the studio. Prints are made from the originals on archival cotton rag paper and signed by hand.</p><p><a href=\"/pages/contact\">Get in touch</a></p>"
+    },
+    {
+      "handle": "commissions",
+      "title": "Commission a painting",
+      "template": "page.commission",
+      "content": "<p>Tell me about the place, the view or the moment you want painted. Commissions start at $350 and take about four weeks from first sketch to finished painting.</p>"
+    },
+    {
+      "handle": "contact",
+      "title": "Contact",
+      "template": "page.contact",
+      "content": "<p>Questions about a painting, a print or an order. Replies usually come within a few days.</p>"
+    }
+  ],
+  "cart": []
+}

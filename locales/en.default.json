@@ -1,0 +1,104 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "home": "Home",
+    "cart": "Cart"
+  },
+  "hero": {
+    "featured": "Featured paintings"
+  },
+  "gallery": {
+    "paintings": {
+      "one": "painting",
+      "other": "paintings"
+    },
+    "empty": "No paintings here yet.",
+    "see_all": {
+      "one": "See {{ count }} painting in {{ title }}",
+      "other": "See all {{ count }} in {{ title }}"
+    }
+  },
+  "prints": {
+    "signed": "signed",
+    "from": "Prints from {{ price }}",
+    "empty": "No prints yet."
+  },
+  "commission": {
+    "yours_here": "Yours here",
+    "your_painting": "Your painting",
+    "pencilled": "Title pencilled on the mat"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "success": "You're on the list. The next email arrives when new paintings hang."
+  },
+  "product": {
+    "sold": "Sold",
+    "sold_out": "Sold out",
+    "add_to_cart": "Add to cart",
+    "choose": "Original or print",
+    "back_to": "Back to {{ title }}",
+    "more_from": "More from {{ title }}",
+    "size": "Size",
+    "ships": "Ships",
+    "signed": "Signed"
+  },
+  "collection": {
+    "all": "All",
+    "themes": "Themes",
+    "pages": "Pages",
+    "empty": "No paintings here yet.",
+    "count": {
+      "one": "{{ count }} painting",
+      "other": "{{ count }} paintings"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "taxes": "Shipping and taxes are worked out at checkout.",
+    "update": "Update cart",
+    "checkout": "Check out",
+    "empty": "Your cart is empty.",
+    "browse": "Browse paintings"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search paintings",
+    "placeholder": "Search by title or theme",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} painting for “{{ terms }}”",
+      "other": "{{ count }} paintings for “{{ terms }}”"
+    }
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "What should it show?",
+    "subject_hint": "A place, a view, a moment",
+    "size": "Size",
+    "size_small": "Small, about 8 × 10 in",
+    "size_medium": "Medium, about 12 × 16 in",
+    "size_large": "Large, about 18 × 24 in",
+    "size_unsure": "Not sure yet",
+    "message": "Anything else",
+    "success": "Request sent. Expect a reply within a few days."
+  },
+  "not_found": {
+    "title": "This wall is empty",
+    "text": "The page you were looking for has moved or never hung here.",
+    "back": "Back to the gallery"
+  },
+  "blog": {
+    "empty": "No posts yet."
+  },
+  "password": {
+    "label": "Password",
+    "enter": "Enter"
+  }
+}

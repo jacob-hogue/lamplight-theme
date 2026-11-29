@@ -1,0 +1,15 @@
+<section class="head"><h1>{{ blog.title | escape }}</h1></section>
+<div class="about">
+  {%- paginate blog.articles by 10 -%}
+    {%- for article in blog.articles -%}
+      <article class="post"><h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2><p class="meta">{{ article.published_at | date: format: 'date' }}</p><p>{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</p></article>
+    {%- else -%}
+      <p class="empty">{{ 'blog.empty' | t }}</p>
+    {%- endfor -%}
+    {%- if paginate.pages > 1 -%}<nav class="pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

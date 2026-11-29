@@ -1,0 +1,63 @@
+<section id="commissions">
+  <div class="sec">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+  </div>
+  <div class="comm gallery">
+    <div class="lamp-niche">
+      <div class="dome wide">
+        <b>{{ section.settings.lamp_label | escape }}</b>
+        <small>{{ section.settings.status | escape }}</small>
+        <img class="shaft" src="{{ 'lamp-shaft.png' | asset_url }}" alt="" width="400" height="1000" loading="lazy">
+      </div>
+      <div class="niche">
+        <div class="work">
+          <span class="win">
+            <span class="blank">
+              <svg viewBox="0 0 200 250" fill="none" stroke="#b9b29c" stroke-width="1.2" stroke-linecap="round" opacity=".75" aria-hidden="true" focusable="false">
+                <path d="M4 104 C 52 90, 96 120, 196 100"/><path d="M8 138 C 64 130, 110 150, 192 136"/><circle cx="140" cy="52" r="16"/>
+              </svg>
+              <b>{{ 'commission.yours_here' | t }}</b>
+            </span>
+          </span>
+          <span class="ins">{{ 'commission.your_painting' | t }}<span>{{ 'commission.pencilled' | t }}</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="sill sill-narrow"></div>
+  </div>
+  <div class="facts">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}><b>{{ block.settings.value | escape | replace: '×', '<span class="x">×</span>' }}</b><span>{{ block.settings.label | escape }}</span></div>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.button_label != blank -%}
+    <div class="cta"><a class="btn" href="{{ section.settings.button_link | default: routes.root_url }}">{{ section.settings.button_label | escape }}</a></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Commission alcove",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Commission a painting" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A place, a view or a moment worth keeping. A small number of commissions are taken each season." },
+    { "type": "text", "id": "lamp_label", "label": "Lamp label", "default": "Commissions" },
+    { "type": "text", "id": "status", "label": "Status under the label", "default": "Booking next season" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Request a commission" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Point this at a page that uses the commission request template." }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "From $350" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Price" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Commission alcove", "blocks": [{ "type": "fact" }] }]
+}
+{% endschema %}

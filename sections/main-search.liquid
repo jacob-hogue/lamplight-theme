@@ -1,0 +1,21 @@
+<section class="head">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" class="form search-form" role="search">
+    <label class="sr-only" for="q">{{ 'search.label' | t }}</label>
+    <input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+    <input type="hidden" name="type" value="product">
+    <button type="submit">{{ 'search.submit' | t }}</button>
+  </form>
+</section>
+{%- if search.performed -%}
+  <p class="count center">{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+  <div class="grid gallery">
+    {%- for item in search.results -%}
+      {%- if item.object_type == 'product' -%}{% render 'lit-niche', product: item %}{%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

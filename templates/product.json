@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "default_medium": "Watercolor on cotton paper",
+        "subline": "Originals come matted, ready to frame",
+        "ships": "Flat, within 5 days",
+        "signed": "Front, lower right",
+        "show_related": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

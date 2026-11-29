@@ -1,0 +1,23 @@
+<section class="head"><h1>{{ 'collection.themes' | t }}</h1></section>
+<div class="grid gallery">
+  {%- for c in collections -%}
+    {%- if c.handle != 'frontpage' -%}
+      <div class="lamp-niche">
+        <div class="dome"><b>{{ c.products_count }}</b><img class="shaft" src="{{ 'lamp-shaft.png' | asset_url }}" alt="" width="400" height="1000" loading="lazy"></div>
+        <div class="niche s">
+          <a class="work" href="{{ c.url }}">
+            <span class="win">
+              {%- assign img = c.featured_image | default: c.products.first.featured_image -%}
+              {%- if img -%}{{ img | image_url: width: 500 | image_tag: loading: 'lazy', alt: c.title }}{%- else -%}{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}{%- endif -%}
+            </span>
+            <span class="ins">{{ c.title | escape }}<span>{{ 'collection.count' | t: count: c.products_count }}</span></span>
+          </a>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

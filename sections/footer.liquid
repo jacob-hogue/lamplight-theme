@@ -1,0 +1,27 @@
+<footer class="foot">
+  <div>{{ section.settings.left_text | escape }}</div>
+  <div class="c">
+    <b>{{ shop.name | escape }}</b>
+    {{- section.settings.subline | escape -}}
+  </div>
+  <div class="r">
+    {%- if settings.social_instagram != blank -%}
+      <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a>
+    {%- endif -%}
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "text", "id": "left_text", "label": "Left text", "default": "Watercolors, prints and commissions" },
+    { "type": "text", "id": "subline", "label": "Line under the store name", "default": "Original watercolors" },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" }
+  ]
+}
+{% endschema %}

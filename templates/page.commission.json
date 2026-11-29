@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "show_commission_fields": true,
+        "button_label": "Send request"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "form"
+  ]
+}

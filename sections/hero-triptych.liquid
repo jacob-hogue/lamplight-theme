@@ -1,0 +1,26 @@
+<section class="head">
+  <h1>{{ section.settings.heading | escape }}</h1>
+  {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+</section>
+<section class="tri" data-tri aria-label="{{ 'hero.featured' | t }}">
+  {%- assign left = section.settings.product_left -%}
+  {%- assign center = section.settings.product_center -%}
+  {%- assign right = section.settings.product_right -%}
+  {%- if left != blank %}{% render 'work', product: left, size: 'sm' %}{% endif -%}
+  {%- if center != blank %}{% render 'work', product: center, size: 'lg' %}{% endif -%}
+  {%- if right != blank %}{% render 'work', product: right, size: 'sm' %}{% endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Featured trio",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hung on one line." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Original watercolors, matted and hung at eye level. Each one is a single, signed original." },
+    { "type": "product", "id": "product_left", "label": "Left painting (small)" },
+    { "type": "product", "id": "product_center", "label": "Center painting (large)" },
+    { "type": "product", "id": "product_right", "label": "Right painting (small)" }
+  ],
+  "presets": [{ "name": "Featured trio" }]
+}
+{% endschema %}

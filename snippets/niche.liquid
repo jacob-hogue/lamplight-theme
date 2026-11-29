@@ -1,0 +1,12 @@
+{%- liquid
+  assign shape = 'p'
+  assign ratio = product.featured_image.aspect_ratio | default: 0.8
+  if ratio > 1.05
+    assign shape = 'l'
+  elsif ratio >= 0.95
+    assign shape = 's'
+  endif
+-%}
+<div class="niche {{ shape }}">
+  {% render 'work', product: product, linked: linked %}
+</div>

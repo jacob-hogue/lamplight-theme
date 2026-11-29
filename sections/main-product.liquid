@@ -1,0 +1,85 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign size = product.metafields.custom.size.value
+  assign medium = product.metafields.custom.medium.value
+  assign year = product.metafields.custom.year.value
+  assign home_collection = nil
+  for c in product.collections
+    unless c.handle == 'all' or c.handle == 'frontpage'
+      assign home_collection = c
+      break
+    endunless
+  endfor
+-%}
+<article class="piece gallery">
+  <div class="left">{% render 'lit-niche', product: product, linked: false %}</div>
+  <div class="info">
+    {%- if home_collection -%}
+      <a class="back" href="{{ home_collection.url }}">{{ 'product.back_to' | t: title: home_collection.title }}</a>
+    {%- endif -%}
+    <h1>{{ product.title | escape }}</h1>
+    <div class="meta">
+      {{- medium | default: section.settings.default_medium | escape -}}
+      {%- if year != blank %}, {{ year }}{% endif -%}
+      {%- if section.settings.subline != blank -%}<br>{{ section.settings.subline | escape }}{%- endif -%}
+    </div>
+    <div class="pills">
+      {%- for c in product.collections -%}
+        {%- unless c.handle == 'all' or c.handle == 'frontpage' -%}<a href="{{ c.url }}">{{ c.title | escape }}</a>{%- endunless -%}
+      {%- endfor -%}
+    </div>
+    {%- form 'product', product, class: 'buy', data-product-form: '' -%}
+      <div class="opts" role="radiogroup" aria-label="{{ 'product.choose' | t }}">
+        {%- for v in product.variants -%}
+          {%- liquid
+            assign label = v.title
+            if v.title == settings.original_option and size != blank
+              assign label = v.title | append: ', ' | append: size
+            endif
+          -%}
+          <label class="opt">
+            <input type="radio" name="id" value="{{ v.id }}"{% if v.id == current.id %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+            <b>{{ label | escape }}</b>
+            <span>
+              {%- if v.available -%}{{ v.price | money_without_trailing_zeros }}{%- else -%}<span class="sold"><i></i>{{ 'product.sold' | t }}</span>{%- endif -%}
+            </span>
+          </label>
+        {%- endfor -%}
+      </div>
+      <button type="submit" name="add" class="btn"{% unless current.available %} disabled{% endunless %}>
+        {%- if current.available %}{{ 'product.add_to_cart' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif -%}
+      </button>
+    {%- endform -%}
+    {%- if product.description != blank -%}<div class="story">{{ product.description }}</div>{%- endif -%}
+    <dl>
+      {%- if size != blank -%}<div><dt>{{ 'product.size' | t }}</dt><dd>{{ size | escape }}</dd></div>{%- endif -%}
+      {%- if section.settings.ships != blank -%}<div><dt>{{ 'product.ships' | t }}</dt><dd>{{ section.settings.ships | escape }}</dd></div>{%- endif -%}
+      {%- if section.settings.signed != blank -%}<div><dt>{{ 'product.signed' | t }}</dt><dd>{{ section.settings.signed | escape }}</dd></div>{%- endif -%}
+    </dl>
+  </div>
+</article>
+{%- if section.settings.show_related and home_collection -%}
+  {%- assign shown = 0 -%}
+  <section class="sec"><h2>{{ 'product.more_from' | t: title: home_collection.title }}</h2></section>
+  <div class="grid gallery">
+    {%- for p in home_collection.products limit: 4 -%}
+      {%- if p.id != product.id and shown < 3 -%}
+        {% render 'lit-niche', product: p %}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Painting",
+  "settings": [
+    { "type": "text", "id": "default_medium", "label": "Medium when not set on the product", "default": "Watercolor on cotton paper" },
+    { "type": "text", "id": "subline", "label": "Line under the medium", "default": "Originals come matted, ready to frame" },
+    { "type": "text", "id": "ships", "label": "Shipping note", "default": "Flat, within 5 days" },
+    { "type": "text", "id": "signed", "label": "Signature note", "default": "Front, lower right" },
+    { "type": "checkbox", "id": "show_related", "label": "Show more from the same collection", "default": true }
+  ]
+}
+{% endschema %}

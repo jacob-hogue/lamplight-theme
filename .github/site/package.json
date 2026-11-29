@@ -1,0 +1,11 @@
+{
+  "name": "site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "liquidjs": "10.30.1"
+  }
+}

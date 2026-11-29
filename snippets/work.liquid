@@ -1,0 +1,24 @@
+{%- liquid
+  assign img = product.featured_image
+  assign tag = 'a'
+  if linked == false
+    assign tag = 'div'
+  endif
+  assign w = 600
+  if size == 'lg'
+    assign w = 900
+  endif
+-%}
+<{{ tag }} class="work {{ size }}"{% if tag == 'a' %} href="{{ product.url }}"{% endif %}>
+  <span class="win">
+    {%- if img -%}
+      {{ img | image_url: width: w | image_tag: loading: 'lazy', alt: product.title, sizes: '(max-width: 720px) 60vw, 380px' }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </span>
+  <span class="ins">
+    {{- product.title | escape -}}
+    <span>{% render 'price-line', product: product %}</span>
+  </span>
+</{{ tag }}>

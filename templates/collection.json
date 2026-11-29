@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "collections": [
+          "horizons",
+          "nocturnes",
+          "blooms",
+          "studies"
+        ],
+        "per_page": 12
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

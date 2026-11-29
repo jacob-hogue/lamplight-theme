@@ -1,0 +1,48 @@
+<section class="head">
+  <h1>{{ collection.title | escape }}</h1>
+  <p>
+    {%- if collection.description != blank -%}
+      {{ collection.description | strip_html | escape }}
+    {%- else -%}
+      {{ 'collection.count' | t: count: collection.products_count }}
+    {%- endif -%}
+  </p>
+</section>
+<div class="gallery">
+  {%- assign themes = section.settings.collections -%}
+  {%- if themes != blank -%}
+    {%- assign n = themes.size | plus: 1 -%}
+    <nav class="tabs plain{% if n > 5 %} scroll{% endif %}" style="--n: {{ n | at_most: 5 }}" aria-label="{{ 'collection.themes' | t }}">
+      <a class="tab{% if collection.handle == 'all' %} on{% endif %}" href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>
+        <b>{{ 'collection.all' | t }}</b><small>{{ collections.all.products_count }}<span class="long"> {{ 'gallery.paintings' | t: count: collections.all.products_count }}</span></small>
+      </a>
+      {%- for c in themes -%}
+        <a class="tab{% if c.handle == collection.handle %} on{% endif %}" href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>
+          <b>{{ c.title | escape }}</b><small>{{ c.products_count }}<span class="long"> {{ 'gallery.paintings' | t: count: c.products_count }}</span></small>
+        </a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="grid">
+      {%- for product in collection.products -%}
+        {% render 'lit-niche', product: product %}
+      {%- else -%}
+        <p class="empty">{{ 'collection.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav class="pages" aria-label="{{ 'collection.pages' | t }}">{{ paginate | default_pagination }}</nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "collection_list", "id": "collections", "label": "Theme lamps", "info": "The collections shown as lamps at the top of every collection page.", "limit": 8 },
+    { "type": "range", "id": "per_page", "label": "Paintings per page", "min": 6, "max": 24, "step": 3, "default": 12 }
+  ]
+}
+{% endschema %}
